@@ -1,0 +1,54 @@
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const v = document.getElementById("vid");
+const spinner = document.getElementById("spinner");
+const clickLayer = document.getElementById("clickLayer");
+
+let opened = false;
+
+/* Spinner hide when video ready */
+v.addEventListener("loadeddata", () => {
+  spinner.style.display = "none";
+});
+
+/* Try autoplay */
+v.play().catch(()=>{});
+
+/* LINKS ARRAY */
+const links = [
+  "https://www.effectivegatecpm.com/aehrdfb52y?key=baba01d2b691222b2cd63824e9e8445f",
+  "https://www.effectivegatecpm.com/prp77ut3?key=e81c584cb5604896cbafd5f6c9bb5621",
+  "https://www.effectivegatecpm.com/zznj0b0nm?key=800619e0e61c48e25b2a2f5f831715b1",
+  "https://www.effectivegatecpm.com/nvdrj7fkt1?key=06a6552ed14f748c4e5767c57c805765",
+  "https://www.effectivegatecpm.com/ddxf0yaig?key=e754a0c17bb17c6f7a8da81bdfa2d060",
+  "https://www.effectivegatecpm.com/eu4up8h59?key=b72c0812b921ff7e47d94caf28ce7148",
+  "https://www.effectivegatecpm.com/ghjru2x7hc?key=f2e278ac36ecb2c0354008f063da318e",
+  "https://www.effectivegatecpm.com/bpwrgd7u?key=c79ec55c397b757f2374a723f219698f",
+  "https://www.effectivegatecpm.com/cskt6x4niq?key=5abc28ca8a6ab505046ab116eeee88fb",
+  "https://www.effectivegatecpm.com/wiucsaf25?key=a69a4d12bdf9f72ee6a90022873b8229"
+];
+
+/* https://files.catbox.moe/uatqfv.jpg */
+clickLayer.addEventListener("click", () => {
+
+  if (opened) return;
+  opened = true;
+
+  let i = 0;
+  const maxOpen = 2; // 👈 sirf 2 links open hongi
+
+  function openNext(){
+    if(i >= maxOpen) return;
+
+    window.open(links[i], "_blank");
+    i++;
+
+    setTimeout(openNext, 3500);
+  }
+
+  setTimeout(openNext, 3000); // 3 sec start delay
+});
+
+});
+</script>
